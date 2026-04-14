@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import routes from "./routes";
+import cors from "cors";
 import dotenv from "dotenv";
 import { MastraServer } from "@mastra/express";
 import { mastra } from "./src/mastra";
@@ -7,6 +8,13 @@ import { mastra } from "./src/mastra";
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(
+  cors({
+    origin: "http://localhost:4000", // your Studio's exact origin
+    credentials: true, // required when credentials: 'include' is used
+  }),
+);
 
 // Middleware
 app.use(express.json());
